@@ -6,10 +6,10 @@
 
   <!-- SEO -->
   <title>Luiz Guedez — Links</title>
-  <meta name="description" content="Todos os links oficiais de @oluizguedez. TikTok, Instagram e contato." />
+  <meta name="description" content="Todos os links oficiais de @oluizguedez. TikTok, Instagram e YouTube." />
   <meta name="author" content="Luiz Fernando Guedes Silva" />
   <meta property="og:title" content="Luiz Guedez — Links" />
-  <meta property="og:description" content="Todos os links de @oluizguedez em um só lugar." />
+  <meta property="og:description" content="TikTok, Instagram e YouTube de @oluizguedez em um só lugar." />
   <meta property="og:type" content="website" />
 
   <!-- Favicon emoji -->
@@ -32,12 +32,12 @@
     ║     {{from_name}}, {{from_email}},       ║
     ║     {{message}}                          ║
     ║  4. Copie SERVICE_ID, TEMPLATE_ID e      ║
-    ║     PUBLIC_KEY para o script.js          ║
+    ║     PUBLIC_KEY para assets/js/script.js  ║
     ╚══════════════════════════════════════════╝
   -->
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
 
@@ -64,7 +64,7 @@
       <!-- Foto (COMO TROCAR: substitua o src pela URL ou caminho da sua foto) -->
       <div class="avatar-wrap">
         <img
-          src="guedess.png"
+          src="assets/images/guedess.png"
           onerror="this.src='https://ui-avatars.com/api/?name=Luiz+Guedez&background=0ea5e9&color=fff&size=200&bold=true&font-size=0.4&rounded=true'"
           alt="Foto de @oluizguedez"
           class="avatar"
@@ -113,6 +113,16 @@
         <i class="fa-solid fa-arrow-up-right-from-square arr"></i>
       </a>
 
+      <a href="https://youtube.com/@oluizguedez?si=0lISLW-371YAMaiS"
+         target="_blank" rel="noopener noreferrer"
+         class="link-btn" data-color="#ff0000">
+        <span class="icon" style="background:#ff0000;">
+          <i class="fa-brands fa-youtube"></i>
+        </span>
+        <span class="lbl">YouTube</span>
+        <i class="fa-solid fa-arrow-up-right-from-square arr"></i>
+      </a>
+
     </nav>
 
     
@@ -124,6 +134,6 @@
 
   </main>
 
-  <script src="script.js"></script>
+  <script src="assets/js/script.js"></script>
 </body>
 </html>

@@ -10,12 +10,14 @@
   --blue-light: #bae6fd;
   --blue-xlight:#e0f2fe;
   --blue-glow:  rgba(14,165,233,0.35);
+  --accent:     #fb7185;
+  --accent-glow:rgba(244,63,94,.35);
   --white:      #ffffff;
   --gray-text:  #475569;
   --gray-light: #f1f5f9;
   --font:       'Plus Jakarta Sans', sans-serif;
   --radius:     18px;
-  --shadow:     0 4px 24px rgba(14,165,233,0.13), 0 1px 4px rgba(0,0,0,0.05);
+  --shadow:     0 8px 28px rgba(0,0,0,.2), 0 1px 4px rgba(0,0,0,.1);
   --ease:       cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -24,7 +26,12 @@
 
 body {
   font-family: var(--font);
-  background: linear-gradient(160deg, #dbeafe 0%, #f0f9ff 50%, #e0f2fe 100%);
+  background:
+    radial-gradient(ellipse at 18% 12%, rgba(236,72,153,.2), transparent 36%),
+    radial-gradient(ellipse at 84% 38%, rgba(239,68,68,.16), transparent 34%),
+    radial-gradient(ellipse at 50% 100%, rgba(249,115,22,.12), transparent 42%),
+    linear-gradient(145deg, #110d18 0%, #17111d 48%, #100e16 100%);
+  background-attachment: fixed;
   min-height: 100dvh;
   display: flex;
   align-items: flex-start;
@@ -40,7 +47,7 @@ body {
   position: fixed;
   inset: 0;
   z-index: 999;
-  background: linear-gradient(160deg, #dbeafe, #f0f9ff);
+  background: linear-gradient(145deg, #110d18, #17111d);
   display: flex;
   gap: 8px;
   align-items: center;
@@ -89,19 +96,19 @@ body {
 
 .blob-1 {
   width: 400px; height: 400px;
-  background: radial-gradient(circle, rgba(14,165,233,.25), transparent 70%);
+  background: radial-gradient(circle, rgba(236,72,153,.34), transparent 70%);
   top: -120px; left: -100px;
   animation-duration: 15s;
 }
 .blob-2 {
   width: 350px; height: 350px;
-  background: radial-gradient(circle, rgba(56,189,248,.2), transparent 70%);
+  background: radial-gradient(circle, rgba(239,68,68,.28), transparent 70%);
   bottom: -100px; right: -80px;
   animation-duration: 19s; animation-delay: -7s;
 }
 .blob-3 {
   width: 250px; height: 250px;
-  background: radial-gradient(circle, rgba(125,211,252,.18), transparent 70%);
+  background: radial-gradient(circle, rgba(249,115,22,.22), transparent 70%);
   top: 50%; left: 55%;
   animation-duration: 23s; animation-delay: -12s;
 }
@@ -145,10 +152,10 @@ body {
   height: 110px;
   border-radius: 50%;
   padding: 3px;
-  background: linear-gradient(135deg, #38bdf8, #0ea5e9, #075985, #38bdf8);
+  background: linear-gradient(135deg, #f97316, #ec4899, #ef4444, #f97316);
   background-size: 300% 300%;
   animation: spin-grad 5s linear infinite, fade-up .6s var(--ease) both;
-  box-shadow: 0 0 22px var(--blue-glow);
+  box-shadow: 0 0 28px var(--accent-glow);
 }
 
 @keyframes spin-grad {
@@ -173,7 +180,7 @@ body {
   font-size: clamp(1.5rem, 5vw, 1.9rem);
   font-weight: 800;
   letter-spacing: -.03em;
-  color: #0c4a6e;
+  color: #fff;
   margin-top: .4rem;
   animation: fade-up .6s .1s var(--ease) both;
 }
@@ -181,9 +188,9 @@ body {
 .handle {
   font-size: .82rem;
   font-weight: 600;
-  color: var(--blue);
-  background: rgba(14,165,233,.1);
-  border: 1px solid rgba(14,165,233,.2);
+  color: #fecdd3;
+  background: rgba(244,63,94,.12);
+  border: 1px solid rgba(251,113,133,.25);
   padding: .15rem .7rem;
   border-radius: 99px;
   letter-spacing: .05em;
@@ -193,7 +200,7 @@ body {
 .bio {
   font-size: .88rem;
   font-weight: 400;
-  color: var(--gray-text);
+  color: #cbd5e1;
   line-height: 1.65;
   max-width: 26ch;
   animation: fade-up .6s .2s var(--ease) both;
@@ -238,7 +245,7 @@ body {
 
 .link-btn:hover, .link-btn:focus-visible {
   transform: translateY(-3px) scale(1.015);
-  box-shadow: 0 10px 32px rgba(14,165,233,.22), 0 0 0 2px rgba(14,165,233,.25);
+  box-shadow: 0 10px 32px rgba(244,63,94,.18), 0 0 0 2px rgba(251,113,133,.2);
   background: rgba(255,255,255,.92);
 }
 
@@ -279,7 +286,7 @@ body {
   transition: transform .2s var(--ease), color .2s;
 }
 
-.link-btn:hover .arr { color: var(--blue); }
+.link-btn:hover .arr { color: var(--link-color, var(--blue)); }
 
 /* Chevron rotaciona quando aberto */
 .link-btn[aria-expanded="true"] #chevron {
@@ -290,7 +297,7 @@ body {
 .ripple {
   position: absolute;
   border-radius: 50%;
-  background: rgba(14,165,233,.25);
+  background: var(--link-color, rgba(14,165,233,.25));
   transform: scale(0);
   animation: ripple .5s ease-out forwards;
   pointer-events: none;

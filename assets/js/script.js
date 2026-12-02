@@ -32,32 +32,29 @@ window.addEventListener('load', () => {
 });
 
 /* =============================================
-   EMAILJS — inicializa com a chave pública
-   ============================================= */
-emailjs.init(EMAILJS_PUBLIC_KEY);
-
-/* =============================================
    FORMULÁRIO DE CONTATO — abrir / fechar
    ============================================= */
 const toggleBtn  = document.getElementById('toggle-contact');
 const formWrap   = document.getElementById('contact-form-wrap');
 const chevron    = document.getElementById('chevron');
 
-toggleBtn.addEventListener('click', () => {
-  const open = formWrap.hidden;
+if (toggleBtn && formWrap && chevron) {
+  toggleBtn.addEventListener('click', () => {
+    const open = formWrap.hidden;
 
-  if (open) {
-    formWrap.hidden = false;
-    toggleBtn.setAttribute('aria-expanded', 'true');
-    chevron.style.transform = 'rotate(180deg)';
-    // scroll suave até o formulário em mobile
-    setTimeout(() => formWrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
-  } else {
-    formWrap.hidden = true;
-    toggleBtn.setAttribute('aria-expanded', 'false');
-    chevron.style.transform = 'rotate(0deg)';
-  }
-});
+    if (open) {
+      formWrap.hidden = false;
+      toggleBtn.setAttribute('aria-expanded', 'true');
+      chevron.style.transform = 'rotate(180deg)';
+      // scroll suave até o formulário em mobile
+      setTimeout(() => formWrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
+    } else {
+      formWrap.hidden = true;
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      chevron.style.transform = 'rotate(0deg)';
+    }
+  });
+}
 
 /* =============================================
    ENVIO DO FORMULÁRIO VIA EMAILJS
@@ -68,7 +65,9 @@ const btnText   = document.getElementById('btn-text');
 const btnSpin   = document.getElementById('btn-spin');
 const formMsg   = document.getElementById('form-msg');
 
-form.addEventListener('submit', async (e) => {
+if (form && window.emailjs) emailjs.init(EMAILJS_PUBLIC_KEY);
+
+if (form) form.addEventListener('submit', async (e) => {
   e.preventDefault();
 
   // Validação básica
@@ -126,6 +125,8 @@ function isValidEmail(v) {
    EFEITO RIPPLE nos botões (clique)
    ============================================= */
 document.querySelectorAll('.link-btn').forEach(btn => {
+  if (btn.dataset.color) btn.style.setProperty('--link-color', btn.dataset.color);
+
   btn.addEventListener('pointerdown', (e) => {
     const rect = btn.getBoundingClientRect();
     const r    = document.createElement('span');
@@ -200,8 +201,10 @@ document.querySelectorAll('.fade-scroll').forEach(el => {
    INSTRUÇÕES PARA PUBLICAR NO GITHUB PAGES
    ─────────────────────────────────────────────
    1. Crie um repositório no GitHub (público)
-   2. Faça upload dos 3 arquivos:
-        index.html  ·  style.css  ·  script.js
+   2. Envie o index.html e a pasta assets/:
+        assets/css/style.css
+        assets/js/script.js
+        assets/images/guedess.png
    3. Vá em Settings → Pages
    4. Em "Source", selecione a branch "main"
       e a pasta "/ (root)"
@@ -210,6 +213,6 @@ document.querySelectorAll('.fade-scroll').forEach(el => {
    ─────────────────────────────────────────────
    COMO TROCAR A FOTO DE PERFIL:
    No index.html, localize <img class="avatar"
-   e troque o src pela URL da sua foto ou pelo
-   nome do arquivo (ex: "foto.jpg") na mesma pasta.
+   e troque o src pelo caminho da nova foto dentro
+   da pasta assets/images/.
    ============================================= */
